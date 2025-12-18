@@ -19,6 +19,7 @@ namespace Best_Practices.Strategies
                 vehicle.Year = DateTime.Now.Year;
             }
 
+
             // Agregar propiedades por defecto adicionales
             // Estas propiedades pueden ser extendidas en el siguiente sprint sin modificar esta clase
             vehicle.AdditionalProperties["ManufacturingDate"] = DateTime.Now;
