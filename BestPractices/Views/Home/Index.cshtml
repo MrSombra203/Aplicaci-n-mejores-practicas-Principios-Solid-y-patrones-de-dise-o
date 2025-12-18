@@ -17,6 +17,7 @@
         <th>Marca</th>
         <th>Modelo</th>
         <th>Color</th>
+        <th>Año</th>
         <th>Gallons</th>
         <th>Status</th>
         <th>Actions</th>
@@ -40,6 +41,9 @@
             @vehicle.Color
         </td>
         <td>
+            @vehicle.Year
+        </td>
+        <td>
             @vehicle.Gas.ToString("N1")
         </td>
         <td>
@@ -61,6 +65,10 @@
         }
     </table>
 
-    <a href="/Home/AddMustang">Add Mustang</a>
-    <a href="/Home/AddExplorer">Add Explorer</a>
+    <div style="margin-top: 20px;">
+        <h3>Agregar Vehículos</h3>
+        <a href="/Home/AddMustang" class="btn btn-primary" style="margin: 5px;">Add Mustang</a>
+        <a href="/Home/AddExplorer" class="btn btn-primary" style="margin: 5px;">Add Explorer</a>
+        <a href="/Home/AddEscape" class="btn btn-primary" style="margin: 5px;">Add Escape</a>
+    </div>
 </div>

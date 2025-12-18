@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace Best_Practices.Infraestructure.Factories
 {
-    public abstract class Creator
+    /// <summary>
+    /// Clase abstracta base para el patrón Factory Method.
+    /// Define el método abstracto Create() que debe ser implementado por las clases concretas.
+    /// </summary>
+    public abstract class Creator : IVehicleFactory
     {
        public abstract Vehicle Create();
     }

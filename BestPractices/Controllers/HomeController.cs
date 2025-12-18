@@ -1,7 +1,9 @@
-﻿using Best_Practices.Infraestructure.Factories;
+﻿using Best_Practices.Factories;
+using Best_Practices.Infraestructure.Factories;
 using Best_Practices.Infraestructure.Singletons;
 using Best_Practices.Models;
 using Best_Practices.Repositories;
+using Best_Practices.Strategies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System;
@@ -15,13 +17,17 @@ namespace Best_Practices.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
-
         private readonly IVehicleRepository _vehicleRepository;
+        private readonly VehicleFactoryResolver _factoryResolver;
 
-        public HomeController(IVehicleRepository vehicleRepository, ILogger<HomeController> logger)
+        public HomeController(
+            IVehicleRepository vehicleRepository, 
+            ILogger<HomeController> logger,
+            VehicleFactoryResolver factoryResolver)
         {
             _vehicleRepository = vehicleRepository;
             _logger = logger;
+            _factoryResolver = factoryResolver;
         }
 
         public IActionResult Index()
@@ -37,19 +43,64 @@ namespace Best_Practices.Controllers
         [HttpGet]
         public IActionResult AddMustang()
         {
-            var factory = new FordMustangCreator();
-            var vehicle = factory.Create();
-            _vehicleRepository.AddVehicle(vehicle);
-            return Redirect("/");
+            try
+            {
+                var factory = _factoryResolver.GetFactory("Mustang");
+                if (factory == null)
+                {
+                    return Redirect($"/?error=Factory not found for Mustang");
+                }
+                var vehicle = factory.Create();
+                _vehicleRepository.AddVehicle(vehicle);
+                return Redirect("/");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error adding Mustang");
+                return Redirect($"/?error={ex.Message}");
+            }
         }
 
         [HttpGet]
         public IActionResult AddExplorer()
         {
-            var factory = new FordExplorerCreator();
-            var vehicle = factory.Create();
-            _vehicleRepository.AddVehicle(vehicle);
-            return Redirect("/");
+            try
+            {
+                var factory = _factoryResolver.GetFactory("Explorer");
+                if (factory == null)
+                {
+                    return Redirect($"/?error=Factory not found for Explorer");
+                }
+                var vehicle = factory.Create();
+                _vehicleRepository.AddVehicle(vehicle);
+                return Redirect("/");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error adding Explorer");
+                return Redirect($"/?error={ex.Message}");
+            }
+        }
+
+        [HttpGet]
+        public IActionResult AddEscape()
+        {
+            try
+            {
+                var factory = _factoryResolver.GetFactory("Escape");
+                if (factory == null)
+                {
+                    return Redirect($"/?error=Factory not found for Escape");
+                }
+                var vehicle = factory.Create();
+                _vehicleRepository.AddVehicle(vehicle);
+                return Redirect("/");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error adding Escape");
+                return Redirect($"/?error={ex.Message}");
+            }
         }
 
         [HttpGet]
